@@ -92,6 +92,58 @@
             }
         }
 
+        /* "Upcoming Workshop Dates" box */
+        .cs-dates {
+            width: 100%;
+            /* 20px - 24px */
+            padding: clamp(1.25rem, 3vw, 1.5rem);
+            background-color: #EAE2F5;
+            border-radius: (12/16rem);
+            box-sizing: border-box;
+        }
+
+        .cs-dates-label {
+            font-size: (13/16rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: (12/16rem);
+            color: var(--secondary);
+            display: block;
+        }
+
+        .cs-dates-list {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: (10/16rem);
+        }
+
+        .cs-dates-item {
+            font-size: (15/16rem);
+            font-weight: 700;
+            line-height: 1.5em;
+            list-style: none;
+            margin: 0;
+            padding-left: (28/16rem);
+            color: var(--headerColor);
+            position: relative;
+            text-align: left;
+
+            &:before {
+                content: "";
+                width: (8/16rem);
+                height: (8/16rem);
+                background-color: var(--secondary);
+                border-radius: 50%;
+                position: absolute;
+                /* centers the dot on the first line of text */
+                top: calc(0.75em - 0.25rem);
+                left: (4/16rem);
+            }
+        }
+
         /* Divider */
         .cs-divider {
             width: 100%;
