@@ -1,10 +1,15 @@
 ---
-title: "Blog | Redeemed Arrow Behavior Consulting | Swansea, IL"
+title: "Trauma-Informed Parenting Blog | Redeemed Arrow"
+pageType: "CollectionPage"
+breadcrumb: "Blog"
 description: "Trauma-informed parenting tips, ABA basics, and behavioral coaching insights for foster and adoptive families from Redeemed Arrow Behavior Consulting."
 permalink: "/blog/"
 ---
 
 {% extends "layouts/base.html" %}
+
+{# An empty blog is thin content: keep it out of the index until the first post is published #}
+{% block robots %}{% if collections.post | length == 0 %}<meta name="robots" content="noindex, follow">{% else %}{{ super() }}{% endif %}{% endblock %}
 
 {% block head %}
     <link rel="preload" as="image" href="{% getUrl "/assets/images/cabinets.jpg" | resize({ width: 640, height: 600 }) | avif %}" />

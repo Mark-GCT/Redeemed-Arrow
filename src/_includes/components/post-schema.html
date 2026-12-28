@@ -1,40 +1,28 @@
+<!-- BlogPosting schema. Author/publisher point at the sitewide entities in components/site-schema.html by @id.
+     Posts written by the founder link to her Person entity; any other author gets their own Person node. -->
 <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Article",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "{{ client.domain }}{{ page.url }}"
-        },
-        {% if title %}"headline": "{{ title | escape }}",{% endif %}
-        {% if description %}"description": "{{ description | escape }}",{% endif %}
+        "@type": "BlogPosting",
+        "@id": "{{ client.domain }}{{ page.url }}#article",
+        "mainEntityOfPage": { "@id": "{{ client.domain }}{{ page.url }}#webpage" },
+        "isPartOf": { "@id": "{{ client.domain }}/#website" },
+        "headline": {{ title | dump | safe }},
+        {% if description %}"description": {{ description | dump | safe }},{% endif %}
         {% if image %}
             "image": {
                 "@type": "ImageObject",
-                "url": "{{ client.domain }}{{ image }}",
-                "width": 1200,
-                "height": 630
+                "url": "{{ client.domain }}{{ image }}"
             },
         {% endif %}
         {% if date %}"datePublished": "{{ date | isoDate }}",{% endif %}
-        {% if date %}"dateModified": "{{ date | isoDate }}",{% endif %}
-        {% if author %}
-            "author": {
-                "@type": "Person",
-                "name": "{{ author | escape }}"
-            },
+        {% if date %}"dateModified": "{{ (updated or date) | isoDate }}",{% endif %}
+        {% if author and client.founder.name not in author %}
+            "author": { "@type": "Person", "name": {{ author | dump | safe }} },
+        {% else %}
+            "author": { "@id": "{{ client.domain }}/about/#founder" },
         {% endif %}
-        {% if client.name %}
-            "publisher": {
-                "@type": "Organization",
-                "name": "{{ client.name | escape }}",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "{{ client.domain }}/assets/svgs/logo-black.svg",
-                    "width": 210,
-                    "height": 28
-                }
-            }
-        {% endif %}
+        "publisher": { "@id": "{{ client.domain }}/#organization" },
+        "inLanguage": "en-US"
     }
 </script>

@@ -1,8 +1,9 @@
 ---
+title: "1:1 Parent Coaching for Foster Families | Redeemed Arrow"
+breadcrumb: "Individual Parent Coaching"
 description: "One-on-one, trauma-informed parent coaching with a BCBA-led consultant — included in Redeemed Arrow's Renewed membership plan for foster & adoptive families."
 image: "/assets/images/mom-child.jpg"
 eleventyComputed:
-  title: "Individual Parent Coaching | {{ client.name }} | {{ client.address.city }}, {{ client.address.state }}"
   permalink: "/{{ page.fileSlug | slugify }}/"
 ---
 
@@ -22,27 +23,14 @@ eleventyComputed:
                 "@type": "Service",
                 "name": "Individual Parent Coaching",
                 "serviceType": "Parent coaching",
-                "description": "{{ description | safe }}",
+                "description": {{ description | dump | safe }},
                 "url": "{{ client.domain }}{{ page.url }}",
                 "areaServed": "US",
                 "audience": {
                     "@type": "Audience",
                     "audienceType": "Foster, adoptive, and kinship parents"
                 },
-                "provider": {
-                    "@type": "LocalBusiness",
-                    "name": "{{ client.name }}",
-                    "telephone": "{{ client.phoneFormatted }}",
-                    "email": "{{ client.email }}",
-                    "url": "{{ client.domain }}",
-                    "address": {
-                        "@type": "PostalAddress",
-                        "addressLocality": "{{ client.address.city }}",
-                        "addressRegion": "{{ client.address.state }}",
-                        "postalCode": "{{ client.address.zip }}",
-                        "addressCountry": "{{ client.address.country }}"
-                    }
-                },
+                "provider": { "@id": "{{ client.domain }}/#organization" },
                 "offers": {
                     "@type": "Offer",
                     "name": "Renewed Membership Plan",
@@ -125,9 +113,13 @@ eleventyComputed:
     <section id="pc-hero">
         <div class="cs-container">
             <picture class="cs-picture">
-                <source media="(max-width: 600px)" srcset="/assets/images/mom-child.jpg">
-                <source media="(min-width: 601px)" srcset="/assets/images/mom-child.jpg">
-                <img loading="eager" decoding="async" src="/assets/images/mom-child.jpg" alt="A mother and young child holding hands, representing the trust built through individual parent coaching." width="1920" height="1280">
+                <!--Mobile Image-->
+                <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/mom-child.jpg" | resize({ width: 800 }) | avif %}" type="image/avif">
+                <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/mom-child.jpg" | resize({ width: 800 }) | webp %}" type="image/webp">
+                <!--Tablet and above Image-->
+                <source srcset="{% getUrl "/assets/images/mom-child.jpg" | resize({ width: 1920 }) | avif %}" type="image/avif">
+                <source srcset="{% getUrl "/assets/images/mom-child.jpg" | resize({ width: 1920 }) | webp %}" type="image/webp">
+                <img loading="eager" decoding="async" src="{% getUrl "/assets/images/mom-child.jpg" | resize({ width: 1920 }) | webp %}" alt="A mother and young child holding hands, representing the trust built through individual parent coaching." width="1920" height="1280">
                 <!--Image by <a href="https://pixabay.com/users/sasint-3639875/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=1807500">sasint</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=1807500">Pixabay</a>-->
             </picture>
             <div class="cs-content">
@@ -216,9 +208,13 @@ eleventyComputed:
                 <a href="https://redeemed-arrow-behavior-consulting.circle.so/checkout/renewed" class="cs-link" target="_blank">JOIN THE RENEWED PLAN</a>
             </div>
             <picture class="cs-picture">
-                <source media="(max-width: 600px)" srcset="/assets/images/family2.png">
-                <source media="(min-width: 601px)" srcset="/assets/images/family2.png">
-                <img loading="lazy" decoding="async" src="/assets/images/family2.png" alt="A foster or adoptive family embracing together outdoors, reflecting the connection individual parent coaching helps build." width="1920" height="1280">
+                <!--Mobile Image-->
+                <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/family2.png" | resize({ width: 800 }) | avif %}" type="image/avif">
+                <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/family2.png" | resize({ width: 800 }) | webp %}" type="image/webp">
+                <!--Tablet and above Image-->
+                <source srcset="{% getUrl "/assets/images/family2.png" | resize({ width: 1264 }) | avif %}" type="image/avif">
+                <source srcset="{% getUrl "/assets/images/family2.png" | resize({ width: 1264 }) | webp %}" type="image/webp">
+                <img loading="lazy" decoding="async" src="{% getUrl "/assets/images/family2.png" | resize({ width: 1264 }) | webp %}" alt="A foster or adoptive family embracing together outdoors, reflecting the connection individual parent coaching helps build." width="1920" height="1280">
                 <!--Image by <a href="https://pixabay.com/users/alisadyson-25286447/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=7257182">AlisaDyson</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=7257182">Pixabay</a>-->
             </picture>
         </div>

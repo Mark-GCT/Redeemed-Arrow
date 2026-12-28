@@ -21,6 +21,7 @@ const javascript = require("./src/config/processors/javascript");
 const filterPostDate = require("./src/config/filters/postDate");
 const filterIsoDate = require("./src/config/filters/isoDate");
 const filterTitleCase = require("./src/config/filters/titleCase");
+const filterSitemapPages = require("./src/config/filters/sitemapPages");
 const isProduction = process.env.ELEVENTY_ENV === "PROD";
 
 module.exports = function (eleventyConfig) {
@@ -103,6 +104,13 @@ module.exports = function (eleventyConfig) {
 	 * Powered by Luxon: https://moment.github.io/luxon/api-docs/
 	 */
 	eleventyConfig.addFilter("isoDate", filterIsoDate);
+
+	/*
+	 * 🗺️ Sitemap Page Filter
+	 * Removes noindexed pages (and the blog index while it has no posts) from sitemap.xml
+	 * Usage: {% sitemap collections.sitemap | sitemapPages(collections.post) %}
+	 */
+	eleventyConfig.addFilter("sitemapPages", filterSitemapPages);
 
 	// ═════════════════════════════════════════════════════════════════════════
 	// SHORTCODES

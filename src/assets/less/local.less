@@ -47,6 +47,17 @@
             position: relative;
         }
 
+        /* Second line of the H1: tells search engines and readers what the brand does */
+        .cs-title-sub {
+            /* 18px - 25px */
+            font-size: clamp(1.125rem, 2.6vw, 1.5625rem);
+            font-weight: 700;
+            line-height: 1.3em;
+            letter-spacing: 0.02em;
+            margin-top: (8/16rem);
+            display: block;
+        }
+
         .cs-flex {
             width: 100%;
             /* removed at small desktop */
@@ -563,3 +574,100 @@
 
 
                                 
+
+/*-- -------------------------- -->
+<---            FAQ             -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #home-faq {
+        padding: var(--sectionPadding);
+
+        .cs-container {
+            width: 100%;
+            max-width: (800/16rem);
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* 40px - 48px */
+            gap: clamp(2.5rem, 5vw, 3rem);
+        }
+
+        .cs-content {
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cs-faq-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: (16/16rem);
+        }
+
+        .cs-details {
+            width: 100%;
+            padding: (20/16rem) (24/16rem);
+            background-color: #FBF9F5;
+            border: 1px solid #D2D8DF;
+            border-radius: (12/16rem);
+            box-sizing: border-box;
+
+            &[open] {
+                .cs-summary {
+                    margin-bottom: (12/16rem);
+
+                    &:after {
+                        transform: translateY(-50%) rotate(225deg);
+                    }
+                }
+            }
+        }
+
+        .cs-summary {
+            font-size: (18/16rem);
+            font-weight: 700;
+            line-height: 1.4em;
+            list-style: none;
+            padding-right: (32/16rem);
+            color: var(--headerColor);
+            position: relative;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+
+            &:hover {
+                cursor: pointer;
+                color: var(--primary);
+            }
+
+            &:after {
+                content: "";
+                width: (10/16rem);
+                height: (10/16rem);
+                border-right: 2px solid currentColor;
+                border-bottom: 2px solid currentColor;
+                position: absolute;
+                top: 50%;
+                right: (4/16rem);
+                transform: translateY(-65%) rotate(45deg);
+                transition: transform 0.3s;
+            }
+        }
+
+        .cs-faq-text {
+            font-size: var(--bodyFontSize);
+            line-height: 1.5em;
+            max-width: 100%;
+            margin: 0;
+            color: var(--bodyTextColor);
+        }
+    }
+}
+/* End FAQ */

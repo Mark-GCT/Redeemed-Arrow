@@ -1,30 +1,50 @@
 <!-- A fully fleshed-out <head>, dynamically changing based on client.json and the page front matter -->
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
     <head>
         <!-- Standard meta tags -->
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="{{ description }}">
+        <title>{{ title }}</title>
+        <meta name="description" content="{{ description or client.description }}">
+        <!-- Pages can opt out of indexing with `noindex: true` front matter, or override this whole block -->
+        {% block robots %}<meta name="robots" content="{% if noindex %}noindex, follow{% else %}index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1{% endif %}">{% endblock %}
         <link rel="canonical" href="{{ client.domain }}{{ page.url }}">
+        <meta name="author" content="{{ author or client.name }}">
+        <meta name="theme-color" content="#5C2D91">
         <meta name="generator" content="{{ eleventy.generator }}">
+        <!-- Plain-text site summary for AI assistants and LLM crawlers (https://llmstxt.org) -->
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly site summary">
 
         <!--Social Media Display-->
+        {%- set socialImage = image or client.logo %}
         <meta property="og:title" content="{{ title }}"/>
-        <meta property="og:description" content="{{ description }}"/>
-        <meta property="og:type" content="website"/>
+        <meta property="og:description" content="{{ description or client.description }}"/>
+        <meta property="og:type" content="{{ ogType or 'website' }}"/>
         <meta property="og:url" content="{{ client.domain }}{{ page.url }}"/>
-        <meta property="og:image" content="{{ client.domain }}{{ image or "/assets/favicons/web-app-manifest-512x512.png" }}"/>
-        <meta property="og:image:secure_url" content="{{ client.domain }}{{ image or "/assets/favicons/web-app-manifest-512x512.png" }}"/>
+        <meta property="og:locale" content="en_US"/>
+        <meta property="og:image" content="{{ client.domain }}{{ socialImage }}"/>
+        <meta property="og:image:secure_url" content="{{ client.domain }}{{ socialImage }}"/>
+        <meta property="og:image:alt" content="{{ alt or client.name }}"/>
+        {%- if not image %}
+        <meta property="og:image:width" content="512"/>
+        <meta property="og:image:height" content="512"/>
+        {%- endif %}
         <meta property="og:site_name" content="{{ client.name }}"/>
+        {%- if ogType == "article" %}
+        <meta property="article:published_time" content="{{ date | isoDate }}"/>
+        <meta property="article:modified_time" content="{{ (updated or date) | isoDate }}"/>
+        <meta property="article:author" content="{{ client.domain }}/about/"/>
+        {%- endif %}
 
         <!--Twitter/X Card-->
-        <meta name="twitter:card" content="summary_large_image"/>
+        <meta name="twitter:card" content="{% if image %}summary_large_image{% else %}summary{% endif %}"/>
         <meta name="twitter:title" content="{{ title }}"/>
-        <meta name="twitter:description" content="{{ description }}"/>
-        <meta name="twitter:image" content="{{ client.domain }}{{ image or "/assets/favicons/web-app-manifest-512x512.png" }}"/>
+        <meta name="twitter:description" content="{{ description or client.description }}"/>
+        <meta name="twitter:image" content="{{ client.domain }}{{ socialImage }}"/>
+        <meta name="twitter:image:alt" content="{{ alt or client.name }}"/>
 
         <!--Favicons-->
         <!-- https://realfavicongenerator.net/ -->
@@ -36,7 +56,7 @@
         <link rel="manifest" href="/assets/favicons/site.webmanifest"/>
 
         <!-- Preloads -->
-        <link rel="preload" as="image" href="/assets/svgs/logo-black.svg">
+        <link rel="preload" as="image" href="/assets/svgs/ra-logo-l.svg">
         <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/roboto-v29-latin-regular.woff2" crossorigin>
         <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/roboto-v29-latin-700.woff2" crossorigin>
 
@@ -46,9 +66,10 @@
         <script defer src="/assets/js/year.js"></script>
         <script defer src="/assets/js/pop.js"></script>
 
-        {% block head %}{% endblock %}
+        <!-- Structured data: sitewide Organization, founder, WebSite and this page's WebPage + breadcrumb (SEO/AEO/GEO) -->
+        {% include "components/site-schema.html" %}
 
-        <title>{{ title }}</title>
+        {% block head %}{% endblock %}
     </head>
     <body>
         <!--Screen reader skip main nav-->

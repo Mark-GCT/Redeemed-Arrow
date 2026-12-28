@@ -1,0 +1,134 @@
+<!-- Sitewide structured data. Every page emits the same Organization, founder and WebSite entities (linked by @id),
+     plus a WebPage node for itself. Page-level schema (Service, FAQPage, BlogPosting) references these by @id
+     so search engines and AI assistants resolve one consistent entity instead of several loose ones. -->
+{%- set orgId = client.domain + "/#organization" -%}
+{%- set founderId = client.domain + "/about/#founder" -%}
+{%- set pageUrl = client.domain + page.url -%}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": ["Organization", "ProfessionalService"],
+            "@id": "{{ orgId }}",
+            "name": {{ client.name | dump | safe }},
+            "alternateName": {{ client.shortName | dump | safe }},
+            "legalName": {{ client.legalName | dump | safe }},
+            "description": {{ client.description | dump | safe }},
+            "slogan": {{ client.slogan | dump | safe }},
+            "url": "{{ client.domain }}/",
+            "logo": {
+                "@type": "ImageObject",
+                "@id": "{{ client.domain }}/#logo",
+                "url": "{{ client.domain }}{{ client.logo }}",
+                "width": 512,
+                "height": 512
+            },
+            "image": { "@id": "{{ client.domain }}/#logo" },
+            "email": "{{ client.email }}",
+            "telephone": "+1{{ client.phoneForTel }}",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "{{ client.address.locality }}",
+                "addressRegion": "{{ client.address.state }}",
+                "postalCode": "{{ client.address.zip }}",
+                "addressCountry": "{{ client.address.country }}"
+            },
+            "hasMap": "{{ client.address.mapLink }}",
+            "areaServed": [
+                { "@type": "Country", "name": "United States" },
+                { "@type": "Place", "name": "Greater St. Louis Metro Area" }
+            ],
+            "priceRange": "$47-$147 per month",
+            "founder": { "@id": "{{ founderId }}" },
+            "knowsAbout": {{ client.knowsAbout | dump | safe }},
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "contactType": "customer support",
+                "email": "{{ client.email }}",
+                "telephone": "+1{{ client.phoneForTel }}",
+                "url": "{{ client.domain }}/contact/",
+                "availableLanguage": "English"
+            },
+            "sameAs": [{%- for platform, url in client.socials -%}{% if not loop.first %}, {% endif %}"{{ url }}"{%- endfor -%}]
+        },
+        {
+            "@type": "Person",
+            "@id": "{{ founderId }}",
+            "name": "{{ client.founder.name }}",
+            "honorificSuffix": "{{ client.founder.honorificSuffix }}",
+            "jobTitle": "{{ client.founder.jobTitle }}",
+            "url": "{{ client.domain }}/about/",
+            "image": "{{ client.domain }}{{ client.founder.image }}",
+            "worksFor": { "@id": "{{ orgId }}" },
+            "knowsAbout": {{ client.knowsAbout | dump | safe }},
+            "hasCredential": [
+                {
+                    "@type": "EducationalOccupationalCredential",
+                    "name": "Board Certified Behavior Analyst (BCBA)",
+                    "credentialCategory": "certification",
+                    "recognizedBy": {
+                        "@type": "Organization",
+                        "name": "Behavior Analyst Certification Board",
+                        "url": "https://www.bacb.com/"
+                    }
+                },
+                {
+                    "@type": "EducationalOccupationalCredential",
+                    "name": "Certified Biblical Counselor",
+                    "credentialCategory": "certification"
+                },
+                {
+                    "@type": "EducationalOccupationalCredential",
+                    "name": "Master of Arts (MA)",
+                    "credentialCategory": "degree"
+                }
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "{{ client.domain }}/#website",
+            "url": "{{ client.domain }}/",
+            "name": {{ client.name | dump | safe }},
+            "alternateName": {{ client.shortName | dump | safe }},
+            "description": {{ client.description | dump | safe }},
+            "publisher": { "@id": "{{ orgId }}" },
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "{{ pageType or 'WebPage' }}",
+            "@id": "{{ pageUrl }}#webpage",
+            "url": "{{ pageUrl }}",
+            "name": {{ title | dump | safe }},
+            "description": {{ (description or client.description) | dump | safe }},
+            "isPartOf": { "@id": "{{ client.domain }}/#website" },
+            "about": { "@id": "{% if page.url == '/about/' %}{{ founderId }}{% else %}{{ orgId }}{% endif %}" },
+            {%- if image %}
+            "primaryImageOfPage": { "@type": "ImageObject", "url": "{{ client.domain }}{{ image }}" },
+            {%- endif %}
+            {%- if page.date %}
+            "dateModified": "{{ page.date | isoDate }}",
+            {%- endif %}
+            {%- if page.url != "/" %}
+            "breadcrumb": { "@id": "{{ pageUrl }}#breadcrumb" },
+            {%- endif %}
+            "inLanguage": "en-US"
+        }
+        {%- if page.url != "/" %},
+        {
+            "@type": "BreadcrumbList",
+            "@id": "{{ pageUrl }}#breadcrumb",
+            "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ client.domain }}/" },
+                {%- if "/blog/" in page.url and page.url != "/blog/" %}
+                { "@type": "ListItem", "position": 2, "name": "Blog", "item": "{{ client.domain }}/blog/" },
+                { "@type": "ListItem", "position": 3, "name": {{ (breadcrumb or title) | dump | safe }}, "item": "{{ pageUrl }}" }
+                {%- else %}
+                { "@type": "ListItem", "position": 2, "name": {{ (breadcrumb or (page.fileSlug | titleCase)) | dump | safe }}, "item": "{{ pageUrl }}" }
+                {%- endif %}
+            ]
+        }
+        {%- endif %}
+    ]
+}
+</script>

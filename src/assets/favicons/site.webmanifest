@@ -1,6 +1,6 @@
 {
-  "name": "Redeemed Arrow",
-  "short_name": "RA",
+  "name": "Redeemed Arrow Behavior Consulting",
+  "short_name": "Redeemed Arrow",
   "icons": [
     {
       "src": "/assets/favicons/web-app-manifest-192x192.png?v=20260804",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
+  "theme_color": "#5C2D91",
   "background_color": "#ffffff",
   "display": "standalone"
 }

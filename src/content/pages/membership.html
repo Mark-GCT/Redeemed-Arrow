@@ -1,8 +1,9 @@
 ---
-description: "Compare Redeemed Arrow's three membership plans for foster and adoptive families: Supported ($47/mo), Equipped ($97/mo), and Renewed ($147/mo). Join our trauma-informed coaching community today."
+title: "Foster Parent Coaching Membership Plans | Redeemed Arrow"
+breadcrumb: "Membership"
+description: "Compare Redeemed Arrow's three trauma-informed coaching plans for foster and adoptive families: Supported ($47/mo), Equipped ($97/mo), and Renewed ($147/mo)."
 image: "/assets/images/family-close.jpg"
 eleventyComputed:
-  title: "{{ page.fileSlug | titleCase }} | {{ client.name }} | {{ client.address.city }}, {{ client.address.state }}"
   permalink: "/{{ page.fileSlug | slugify }}/"
 ---
 
@@ -23,27 +24,14 @@ eleventyComputed:
                 "@type": "Service",
                 "name": "Redeemed Arrow Membership",
                 "serviceType": "Behavioral coaching membership",
-                "description": "{{ description | safe }}",
+                "description": {{ description | dump | safe }},
                 "url": "{{ client.domain }}{{ page.url }}",
                 "areaServed": "US",
                 "audience": {
                     "@type": "Audience",
                     "audienceType": "Foster, adoptive, and kinship parents"
                 },
-                "provider": {
-                    "@type": "LocalBusiness",
-                    "name": "{{ client.name }}",
-                    "telephone": "{{ client.phoneFormatted }}",
-                    "email": "{{ client.email }}",
-                    "url": "{{ client.domain }}",
-                    "address": {
-                        "@type": "PostalAddress",
-                        "addressLocality": "{{ client.address.city }}",
-                        "addressRegion": "{{ client.address.state }}",
-                        "postalCode": "{{ client.address.zip }}",
-                        "addressCountry": "{{ client.address.country }}"
-                    }
-                },
+                "provider": { "@id": "{{ client.domain }}/#organization" },
                 "hasOfferCatalog": {
                     "@type": "OfferCatalog",
                     "name": "Membership Plans",
@@ -195,9 +183,13 @@ eleventyComputed:
     <section id="membership-hero">
         <div class="cs-container">
             <picture class="cs-picture">
-                <source media="(max-width: 600px)" srcset="/assets/images/family-close.png">
-                <source media="(min-width: 601px)" srcset="/assets/images/family-close.png">
-                <img loading="eager" decoding="async" src="/assets/images/family-close.png" alt="A foster or adoptive family embracing together, representing the families supported by Redeemed Arrow membership." width="1920" height="1280">
+                <!--Mobile Image-->
+                <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/family-close.png" | resize({ width: 800 }) | avif %}" type="image/avif">
+                <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/family-close.png" | resize({ width: 800 }) | webp %}" type="image/webp">
+                <!--Tablet and above Image-->
+                <source srcset="{% getUrl "/assets/images/family-close.png" | resize({ width: 1536 }) | avif %}" type="image/avif">
+                <source srcset="{% getUrl "/assets/images/family-close.png" | resize({ width: 1536 }) | webp %}" type="image/webp">
+                <img loading="eager" decoding="async" src="{% getUrl "/assets/images/family-close.png" | resize({ width: 1536 }) | webp %}" alt="A foster or adoptive family embracing together, representing the families supported by Redeemed Arrow membership." width="1920" height="1280">
             </picture>
             <div class="cs-content">
                 <span class="cs-topper">MEMBERSHIP PLANS</span>

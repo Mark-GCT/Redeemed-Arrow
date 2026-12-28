@@ -1,8 +1,27 @@
 ---
-title: "Redeemed Arrow Behavior Consulting | Foster & Adoptive Family Coaching | Swansea, IL"
-description: "Redeemed Arrow Behavior Consulting is a leading behavioral consulting firm that helps foster and adoptive families unlock their full potential through evidence-based strategies and personalized approaches."
+title: "BCBA-Led Foster & Adoptive Parent Coaching | Redeemed Arrow"
+description: "Trauma-informed parent coaching for foster and adoptive families, led by a Board Certified Behavior Analyst. Online membership from $47/mo. Based in Swansea, IL."
+image: "/assets/images/founder2.png"
+alt: "Rachael Elmore, MA, BCBA, founder of Redeemed Arrow Behavior Consulting"
 permalink: "/"
 tags: "sitemap" # content/content.json will make sure that all pages in content/ are marked with a "sitemap" tag, for automatic sitemap generation. As index.html is not in content/, we need to add it here to ensure the root page is included in the sitemap generation
+# Rendered as the visible FAQ section AND as FAQPage structured data, so the two always match.
+# Answers lead with a direct, quotable sentence for search snippets and AI assistants (AEO/GEO).
+faqs:
+  - question: "What is Redeemed Arrow Behavior Consulting?"
+    answer: "Redeemed Arrow Behavior Consulting is a trauma-informed parent coaching and training membership for foster, adoptive, and kinship families. It is led by Rachael Elmore, MA, a Board Certified Behavior Analyst (BCBA), and gives parents practical, evidence-based strategies for the behaviors that come with trauma."
+  - question: "Who is Redeemed Arrow for?"
+    answer: "Redeemed Arrow is for foster, adoptive, and kinship parents and caregivers, including families who are still getting licensed or considering fostering. Foster care agencies can also purchase group licenses to offer membership to their families."
+  - question: "What is trauma-informed Applied Behavior Analysis (ABA)?"
+    answer: "Trauma-informed Applied Behavior Analysis combines the measurable, practical methods of ABA with an understanding of how early trauma shapes a child's behavior. Instead of punishing behavior, parents learn to recognize triggers, co-regulate in the moment, and teach coping skills that last."
+  - question: "How much does a Redeemed Arrow membership cost?"
+    answer: "Membership has three monthly tiers: Supported ($47/month), Equipped ($97/month), and Renewed ($147/month). Every tier includes the on-demand training vault, resource library, and private community; Equipped adds live group coaching twice a month, and Renewed adds a monthly one-on-one coaching session."
+  - question: "Is Redeemed Arrow therapy?"
+    answer: "No. Redeemed Arrow provides consulting, parent coaching, and education rooted in ABA and trauma-informed care. It is not a clinical mental health service or a substitute for therapy, and it can be used alongside any clinical services your child receives."
+  - question: "Where is Redeemed Arrow located, and can families outside Illinois join?"
+    answer: "Redeemed Arrow is based in Swansea, Illinois, in the Greater St. Louis Metro Area. Training, coaching calls, and the community are all delivered online, so foster and adoptive families anywhere in the United States can join."
+  - question: "Who founded Redeemed Arrow?"
+    answer: "Redeemed Arrow was founded by Rachael Elmore, MA, BCBA. She is a Board Certified Behavior Analyst specializing in trauma-informed care, a Certified Biblical Counselor, and a foster and adoptive parent herself."
 ---
 
 {% extends "layouts/base.html" %}
@@ -50,9 +69,8 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
     // });
     </script>
 
-    <!-- To ensure proper validation, prevent errors, and encourage developers to check, schema's are an opt-in feature. They're very bespoke and requires some customising  -->
-    <!-- Uncomment the code below to enable Structured Data, and test it when you deploy to Netlify - https://developers.google.com/search/docs/appearance/structured-data -->
-    {% include "components/home-schema.html" %}
+    <!-- Structured data: the business itself is described sitewide (components/site-schema.html); the homepage adds its FAQ -->
+    {% include "components/faq-schema.html" %}
 {% endblock %}
 
 {% block body %}
@@ -63,7 +81,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
 <section id="hero-929">
     <div class="cs-container">
         <div class="cs-content">
-            <h1 class="cs-title">REDEEMED ARROW BEHAVIOR CONSULTING</h1>
+            <h1 class="cs-title">REDEEMED ARROW BEHAVIOR CONSULTING <span class="cs-title-sub">Trauma-Informed Coaching for Foster &amp; Adoptive Parents</span></h1>
             <div class="cs-flex">
                 <div class="cs-content-group">
                     <p class="cs-text">
@@ -77,21 +95,21 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                 <span class="cs-tagline">Strategy Compassion Change</span>
                 <!--Hair Model Picture-->
                 <picture class="cs-picture">
-                    <!--Mobile Image-->
-                    <source media="(max-width: 600px)" srcset="/assets/images/founder2.png">
-                    <!--Tablet and above Image-->
-                    <source media="(min-width: 601px)" srcset="/assets/images/founder2.png">
-                    <img loading="lazy" decoding="async" src="/assets/images/founder2.png" alt="Founder of Redeemed Arrow, Rachael Elmore" width="576" height="598">
+                    <source srcset="{% getUrl "/assets/images/founder2.png" | resize({ width: 549 }) | avif %}" type="image/avif">
+                    <source srcset="{% getUrl "/assets/images/founder2.png" | resize({ width: 549 }) | webp %}" type="image/webp">
+                    <img loading="eager" decoding="async" src="{% getUrl "/assets/images/founder2.png" | resize({ width: 549 }) | webp %}" alt="Rachael Elmore, MA, BCBA, founder of Redeemed Arrow Behavior Consulting" width="576" height="598">
                 </picture>
             </div>
         </div>
     </div>
     <picture class="cs-background">
         <!--Mobile Image-->
-        <source media="(max-width: 600px)" srcset="/assets/images/raoffice.png">
+        <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/raoffice.png" | resize({ width: 800 }) | avif %}" type="image/avif">
+        <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/raoffice.png" | resize({ width: 800 }) | webp %}" type="image/webp">
         <!--Tablet and above Image-->
-        <source media="(min-width: 601px)" srcset="/assets/images/raoffice.png">
-        <img loading="lazy" decoding="async" src="/assets/images/raoffice.png" alt="Redeemed Arrow Office" aria-hidden="true" width="1920" height="804">
+        <source srcset="{% getUrl "/assets/images/raoffice.png" | resize({ width: 1920 }) | avif %}" type="image/avif">
+        <source srcset="{% getUrl "/assets/images/raoffice.png" | resize({ width: 1920 }) | webp %}" type="image/webp">
+        <img loading="eager" fetchpriority="high" decoding="async" src="{% getUrl "/assets/images/raoffice.png" | resize({ width: 1920 }) | webp %}" alt="" aria-hidden="true" width="1920" height="804">
     </picture>
 </section>
                                 
@@ -126,29 +144,23 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
         <div class="cs-image-group">
             <!--Long Left Image-->
             <picture class="cs-picture cs-picture1">
-                <!--Mobile Image-->
-                <source media="(max-width: 600px)" srcset="/assets/images/schoolbus.png">
-                <!--Tablet and above Image-->
-                <source media="(min-width: 601px)" srcset="/assets/images/schoolbus.png">
-                <img loading="lazy" decoding="async" src="/assets/images/schoolbus.png" alt="Happy family close up." width="349" height="590">
+                <source srcset="{% getUrl "/assets/images/schoolbus.png" | resize({ width: 528 }) | avif %}" type="image/avif">
+                <source srcset="{% getUrl "/assets/images/schoolbus.png" | resize({ width: 528 }) | webp %}" type="image/webp">
+                <img loading="lazy" decoding="async" src="{% getUrl "/assets/images/schoolbus.png" | resize({ width: 528 }) | webp %}" alt="Mother and son waiting together for an approaching school bus" width="349" height="590">
                 <!--Image by <a href="https://pixabay.com/users/alisadyson-25286447/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=7257182">AlisaDyson</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=7257182">Pixabay</a>-->
             </picture>
             <!--Top right image-->
             <picture class="cs-picture cs-picture2">
-                <!--Mobile Image-->
-                <source media="(max-width: 600px)" srcset="/assets/images/family2.png">
-                <!--Tablet and above Image-->
-                <source media="(min-width: 601px)" srcset="/assets/images/family2.png">
-                <img loading="lazy" decoding="async" src="/assets/images/family2.png" alt="Family at home" width="281" height="387">
+                <source srcset="{% getUrl "/assets/images/family2.png" | resize({ width: 800 }) | avif %}" type="image/avif">
+                <source srcset="{% getUrl "/assets/images/family2.png" | resize({ width: 800 }) | webp %}" type="image/webp">
+                <img loading="lazy" decoding="async" src="{% getUrl "/assets/images/family2.png" | resize({ width: 800 }) | webp %}" alt="Behavior consultant coaching parents as they play with their toddler" width="281" height="387">
                 <!--Image by <a href="https://pixabay.com/users/davm2598-10060465/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=5134828">DAVM2598</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=5134828">Pixabay</a>-->
             </picture>
             <!--Bottom right image-->
             <picture class="cs-picture cs-picture3">
-                <!--Mobile Image-->
-                <source media="(max-width: 600px)" srcset="/assets/images/mom-child.jpg">
-                <!--Tablet and above Image-->
-                <source media="(min-width: 601px)" srcset="/assets/images/mom-child.jpg">
-                <img loading="lazy" decoding="async" src="/assets/images/mom-child.jpg" alt="Happy mom and child." width="281" height="280">
+                <source srcset="{% getUrl "/assets/images/mom-child.jpg" | resize({ width: 800 }) | avif %}" type="image/avif">
+                <source srcset="{% getUrl "/assets/images/mom-child.jpg" | resize({ width: 800 }) | webp %}" type="image/webp">
+                <img loading="lazy" decoding="async" src="{% getUrl "/assets/images/mom-child.jpg" | resize({ width: 800 }) | webp %}" alt="Mother and young daughter walking hand in hand on the beach at sunset" width="281" height="280">
                 <!--Image by <a href="https://pixabay.com/users/sasint-3639875/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=1807500">sasint</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=1807500">Pixabay</a>-->
             </picture>
             <!--Seal-->
@@ -165,7 +177,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
         </div>
     </div>
     <!--Zen Leaf Group-->
-    <img class="cs-floater" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/People/hair-tools.png" alt="hair tools" width="445" height="310">
+    <img class="cs-floater" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/People/hair-tools.png" alt="" aria-hidden="true" width="445" height="310">
 </section>
 
 <!-- ============================================ -->
@@ -193,10 +205,12 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
 		<div class="cs-wrapper">
 			<picture class="cs-picture">
 				<!--Mobile Image-->
-				<source media="(max-width: 600px)" srcset="/assets/images/family1.png" />
+				<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/family1.png" | resize({ width: 800 }) | avif %}" type="image/avif">
+				<source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/family1.png" | resize({ width: 800 }) | webp %}" type="image/webp">
 				<!--Tablet and above Image-->
-				<source media="(min-width: 601px)" srcset="/assets/images/family1.png" />
-				<img loading="lazy" decoding="async" src="/assets/images/family1.png" alt="Family with Redeemed Arrowconsultant" width="586" height="690" />
+				<source srcset="{% getUrl "/assets/images/family1.png" | resize({ width: 1172 }) | avif %}" type="image/avif">
+				<source srcset="{% getUrl "/assets/images/family1.png" | resize({ width: 1172 }) | webp %}" type="image/webp">
+				<img loading="lazy" decoding="async" src="{% getUrl "/assets/images/family1.png" | resize({ width: 1172 }) | webp %}" alt="Family meeting with a Redeemed Arrow behavior consultant" width="586" height="690" />
 			</picture>
 			<div class="cs-content">
 				<span class="cs-topper">WHAT WE DO</span>
@@ -209,7 +223,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
 		</div>
 		<ul class="cs-card-group">
 			<li class="cs-item">
-				<img class="cs-icon" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Graphics/therapy1.svg" alt="icon" width="120" height="120" />
+				<img class="cs-icon" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Graphics/therapy1.svg" alt="" aria-hidden="true" width="120" height="120" />
 				<div class="cs-flex">
 					<h3 class="cs-h3">LICENSED EXPERTISE</h3>
 					<p class="cs-item-text">
@@ -218,7 +232,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
 				</div>
 			</li>
 			<li class="cs-item">
-				<img class="cs-icon" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Graphics/therapy2.svg" alt="icon" width="120" height="120" />
+				<img class="cs-icon" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Graphics/therapy2.svg" alt="" aria-hidden="true" width="120" height="120" />
 				<div class="cs-flex">
 					<h3 class="cs-h3">BEHAVIORAL COACHING</h3>
 					<p class="cs-item-text">
@@ -227,15 +241,16 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
 				</div>
 			</li>
 			<li class="cs-item">
-				<img class="cs-icon" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Graphics/therapy3.svg" alt="icon" width="120" height="120" />
+				<img class="cs-icon" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Graphics/therapy3.svg" alt="" aria-hidden="true" width="120" height="120" />
 				<div class="cs-flex">
 					<h3 class="cs-h3">APPLIED BEHAVIORAL ANALYSIS (ABA)</h3>
 					<p class="cs-item-text">
 						We use Applied Behavioral Analysis to help you understand what's driving your child's behavior and change it. Clear methods. Measurable progress.
+					</p>
 				</div>
 			</li>
 			<li class="cs-item">
-				<img class="cs-icon" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Graphics/therapy4.svg" alt="icon" width="120" height="120" />
+				<img class="cs-icon" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Graphics/therapy4.svg" alt="" aria-hidden="true" width="120" height="120" />
 				<div class="cs-flex">
 					<h3 class="cs-h3">CERTIFIED TRAUMA INFORMED CARE</h3>
 					<p class="cs-item-text">
@@ -269,15 +284,15 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                 </p>
                 <ul class="cs-ul">
                     <li class="cs-li">
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/swirl.svg" alt="checkmark" width="24" height="24">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/swirl.svg" alt="" width="24" height="24">
                         Recognize your child's triggers and respond in the moment.
                     </li>
                     <li class="cs-li">
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/swirl.svg" alt="checkmark" width="24" height="24">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/swirl.svg" alt="" width="24" height="24">
                         Address past trauma with care, not punishment.
                     </li>
                     <li class="cs-li">
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/swirl.svg" alt="checkmark" width="24" height="24">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/swirl.svg" alt="" width="24" height="24">
                         Build self-awareness aligned with your family's goals.
                     </li>
                 </ul>
@@ -285,10 +300,12 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
             </div>
             <picture class="cs-picture">
                 <!--Mobile Image-->
-                <source media="(max-width: 600px)" srcset="/assets/images/family4.png">
+                <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/family4.png" | resize({ width: 800 }) | avif %}" type="image/avif">
+                <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/family4.png" | resize({ width: 800 }) | webp %}" type="image/webp">
                 <!--Tablet and above Image-->
-                <source media="(min-width: 601px)" srcset="/assets/images/family4.png">
-                <img loading="lazy" decoding="async" src="/assets/images/family4.png" alt="Family at home" width="528" height="378">
+                <source srcset="{% getUrl "/assets/images/family4.png" | resize({ width: 1056 }) | avif %}" type="image/avif">
+                <source srcset="{% getUrl "/assets/images/family4.png" | resize({ width: 1056 }) | webp %}" type="image/webp">
+                <img loading="lazy" decoding="async" src="{% getUrl "/assets/images/family4.png" | resize({ width: 1056 }) | webp %}" alt="Smiling family with two children sitting together on a couch" width="528" height="378">
             </picture>
         </div>
     </div>
@@ -315,29 +332,29 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                     <span class="cs-price">$47</span>
                     <span class="cs-desc">Per Month</span>
                     <picture class="cs-background">
-                        <img src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images%2FGraphics%2FTopographic.svg" alt="topographic" width="" height="" loading="lazy" decoding="async" aria-hidden="true">
+                        <img src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images%2FGraphics%2FTopographic.svg" alt="" loading="lazy" decoding="async" aria-hidden="true">
                     </picture>
                 </div>
                 <ul class="cs-ul">
                     <li class="cs-li">
                         Full training vault access
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                     <li class="cs-li">
                         Resource library access
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                     <li class="cs-li">
                         Community support access
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                     <li class="cs-li">
                         On-demand re-plays of all live sessions
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                     <li class="cs-li">
                         New member cohort training session
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                 </ul>
                 <a href="https://redeemed-arrow-behavior-consulting.circle.so/checkout/supported" class="cs-button-solid cs-price-button">SIGN UP</a>
@@ -348,25 +365,25 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                     <span class="cs-price">$97</span>
                     <span class="cs-desc">Per Month</span>
                     <picture class="cs-background">
-                        <img src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images%2FGraphics%2FTopographic.svg" alt="topographic" width="" height="" loading="lazy" decoding="async" aria-hidden="true">
+                        <img src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images%2FGraphics%2FTopographic.svg" alt="" loading="lazy" decoding="async" aria-hidden="true">
                     </picture>
                 </div>
                 <ul class="cs-ul">
                     <li class="cs-li">
                         Everything in Supported
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                     <li class="cs-li">
                         Live group coaching sessions 2x per month
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                     <li class="cs-li">
                         Access to Ask-Me-Anything thread
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                     <li class="cs-li">
                         Early access to new content and resources
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                 </ul>
                 <a href="https://redeemed-arrow-behavior-consulting.circle.so/checkout/equipped" class="cs-button-solid cs-price-button" target="_blank">SIGN UP</a>
@@ -377,25 +394,25 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                     <span class="cs-price">$147</span>
                     <span class="cs-desc">Per Month</span>
                     <picture class="cs-background">
-                        <img src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images%2FGraphics%2FTopographic.svg" alt="topographic" width="" height="" loading="lazy" decoding="async" aria-hidden="true">
+                        <img src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images%2FGraphics%2FTopographic.svg" alt="" loading="lazy" decoding="async" aria-hidden="true">
                     </picture>
                 </div>
                 <ul class="cs-ul">
                     <li class="cs-li">
                         Everything in Equipped
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                     <li class="cs-li">
                         Monthly 1:1 coaching session with a senior consultant
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                     <li class="cs-li">
                         Personalized strategies and resources tailored to your unique needs
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                     <li class="cs-li">
                         Priority 24 hour response time for support and guidance via direct messaging
-                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="checkmark" width="18" height="18">
+                        <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                 </ul>
                 <a href="https://redeemed-arrow-behavior-consulting.circle.so/checkout/renewed" class="cs-button-solid cs-price-button" target="_blank">SIGN UP</a>
@@ -407,6 +424,28 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                                 
                                 
                                 
+<!-- ============================================ -->
+<!--             FAQ (Accordion)                  -->
+<!-- ============================================ -->
+<!-- Questions/answers come from the "faqs" front matter, which also feeds the FAQPage schema in the <head> -->
+
+<section id="home-faq">
+    <div class="cs-container">
+        <div class="cs-content">
+            <span class="cs-topper">Common Questions</span>
+            <h2 class="cs-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="cs-faq-group">
+            {%- for faq in faqs %}
+            <details class="cs-details"{% if loop.first %} open{% endif %}>
+                <summary class="cs-summary">{{ faq.question }}</summary>
+                <p class="cs-faq-text">{{ faq.answer }}</p>
+            </details>
+            {%- endfor %}
+        </div>
+    </div>
+</section>
+
 <!-- place this stitch just before your </body> tag. the absolute position of the popup should keep it to the bottom-right of the screen. -->
 <div id="popup-2064">
     <div class="cs-container">

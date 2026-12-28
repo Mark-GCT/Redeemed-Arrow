@@ -1,7 +1,11 @@
 ---
-description: "Meet Rachael Elmore, MA, BCBA, the founder of Redeemed Arrow Behavior Consulting. Learn about our trauma-informed, evidence-based approach to supporting foster and adoptive families."
+title: "About Rachael Elmore, MA, BCBA | Redeemed Arrow"
+pageType: "AboutPage"
+breadcrumb: "About"
+image: "/assets/images/founder1.png"
+alt: "Rachael Elmore, MA, BCBA, founder of Redeemed Arrow Behavior Consulting"
+description: "Meet Rachael Elmore, MA, BCBA, founder of Redeemed Arrow: a Board Certified Behavior Analyst and foster and adoptive parent specializing in trauma-informed care"
 eleventyComputed:
-  title: "{{ page.fileSlug | titleCase }} | {{ client.name }} | {{ client.address.city }}, {{ client.address.state }}"
   permalink: "/{{ page.fileSlug | slugify }}/"
 ---
 
@@ -25,9 +29,10 @@ eleventyComputed:
 
     <section id="sbsr-2370">
         <div class="cs-wrapper">
-            <h1 class="cs-header">
+            <h1 class="cs-page-title">About Redeemed Arrow Behavior Consulting</h1>
+            <p class="cs-header">
                 <strong>Redeemed Arrow</strong> sits at the intersection of strategy and compassion to bring about meaningful change in families. We are dedicated to providing exceptional coaching services that empower foster and adoptive families to overcome challenges and achieve their goals.
-            </h1>
+            </p>
             <img class="cs-arrow" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/curve-arrow.svg" alt="" aria-hidden="true" width="154" height="120">
         </div>
         <div class="cs-container">
@@ -35,10 +40,12 @@ eleventyComputed:
                 <!--Main Image-->
                 <picture class="cs-picture">
                     <!--Mobile Image-->
-                    <source media="(max-width: 600px)" srcset="/assets/images/founder1.png">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/founder1.png" | resize({ width: 800 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/founder1.png" | resize({ width: 800 }) | webp %}" type="image/webp">
                     <!--Tablet and above Image-->
-                    <source media="(min-width: 601px)" srcset="/assets/images/founder1.png">
-                    <img loading="lazy" decoding="async" src="/assets/images/founder1.png" alt="Rachael Elmore, MA, BCBA, founder of Redeemed Arrow Behavior Consulting" width="565" height="814">
+                    <source srcset="{% getUrl "/assets/images/founder1.png" | resize({ width: 1097 }) | avif %}" type="image/avif">
+                    <source srcset="{% getUrl "/assets/images/founder1.png" | resize({ width: 1097 }) | webp %}" type="image/webp">
+                    <img loading="eager" decoding="async" src="{% getUrl "/assets/images/founder1.png" | resize({ width: 1097 }) | webp %}" alt="Rachael Elmore, MA, BCBA, founder of Redeemed Arrow Behavior Consulting" width="565" height="814">
                 </picture>
                 <img class="cs-flower" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/flower-blur.svg" alt="" aria-hidden="true" width="635" height="697">
             </div>

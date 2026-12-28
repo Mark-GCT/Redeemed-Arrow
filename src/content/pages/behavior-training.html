@@ -1,8 +1,9 @@
 ---
+title: "The Vault: Foster Parent Video Training | Redeemed Arrow"
+breadcrumb: "On-Demand Behavioral Training"
 description: "The Vault is Redeemed Arrow's on-demand video library — ~15-minute lessons on trauma-informed care and ABA basics, included in every membership plan."
 image: "/assets/images/family-party.jpg"
 eleventyComputed:
-  title: "The Vault: On-Demand Behavioral Training | {{ client.name }} | {{ client.address.city }}, {{ client.address.state }}"
   permalink: "/{{ page.fileSlug | slugify }}/"
 ---
 
@@ -22,27 +23,14 @@ eleventyComputed:
                 "@type": "Service",
                 "name": "On-Demand Behavioral Training (The Vault)",
                 "serviceType": "On-demand video training library",
-                "description": "{{ description | safe }}",
+                "description": {{ description | dump | safe }},
                 "url": "{{ client.domain }}{{ page.url }}",
                 "areaServed": "US",
                 "audience": {
                     "@type": "Audience",
                     "audienceType": "Foster, adoptive, and kinship parents"
                 },
-                "provider": {
-                    "@type": "LocalBusiness",
-                    "name": "{{ client.name }}",
-                    "telephone": "{{ client.phoneFormatted }}",
-                    "email": "{{ client.email }}",
-                    "url": "{{ client.domain }}",
-                    "address": {
-                        "@type": "PostalAddress",
-                        "addressLocality": "{{ client.address.city }}",
-                        "addressRegion": "{{ client.address.state }}",
-                        "postalCode": "{{ client.address.zip }}",
-                        "addressCountry": "{{ client.address.country }}"
-                    }
-                },
+                "provider": { "@id": "{{ client.domain }}/#organization" },
                 "offers": {
                     "@type": "AggregateOffer",
                     "name": "All Membership Plans",
@@ -121,9 +109,9 @@ eleventyComputed:
     <section id="bt-hero">
         <div class="cs-container">
             <picture class="cs-picture">
-                <source media="(max-width: 600px)" srcset="/assets/images/vault.png">
-                <source media="(min-width: 601px)" srcset="/assets/images/vault.png">
-                <img loading="eager" decoding="async" src="/assets/images/vault.png" alt="The Vault: Video Training for Foster & Adoptive Parents" width="565" height="814">
+                <source srcset="{% getUrl "/assets/images/vault.png" | resize({ width: 745 }) | avif %}" type="image/avif">
+                <source srcset="{% getUrl "/assets/images/vault.png" | resize({ width: 745 }) | webp %}" type="image/webp">
+                <img loading="eager" decoding="async" src="{% getUrl "/assets/images/vault.png" | resize({ width: 745 }) | webp %}" alt="The Vault: Video Training for Foster & Adoptive Parents" width="565" height="814">
             </picture>
             <div class="cs-content">
                 <span class="cs-topper">On-Demand Behavioral Training</span>
@@ -211,9 +199,13 @@ eleventyComputed:
                 <a href="/membership/" class="cs-link">SEE MEMBERSHIP PLANS &amp; PRICING</a>
             </div>
             <picture class="cs-picture">
-                <source media="(max-width: 600px)" srcset="/assets/images/library.jpg">
-                <source media="(min-width: 601px)" srcset="/assets/images/library.jpg">
-                <img loading="lazy" decoding="async" src="/assets/images/library.jpg" alt="The Vault: Video Training for Foster & Adoptive Parents" width="1920" height="1423">
+                <!--Mobile Image-->
+                <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/library.jpg" | resize({ width: 800 }) | avif %}" type="image/avif">
+                <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/library.jpg" | resize({ width: 800 }) | webp %}" type="image/webp">
+                <!--Tablet and above Image-->
+                <source srcset="{% getUrl "/assets/images/library.jpg" | resize({ width: 1920 }) | avif %}" type="image/avif">
+                <source srcset="{% getUrl "/assets/images/library.jpg" | resize({ width: 1920 }) | webp %}" type="image/webp">
+                <img loading="lazy" decoding="async" src="{% getUrl "/assets/images/library.jpg" | resize({ width: 1920 }) | webp %}" alt="The Vault: Video Training for Foster & Adoptive Parents" width="1920" height="1423">
                 <!--Image by <a href="https://pixabay.com/users/davm2598-10060465/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=5134828">DAVM2598</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=5134828">Pixabay</a>-->
             </picture>
         </div>
