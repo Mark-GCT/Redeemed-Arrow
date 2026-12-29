@@ -12,6 +12,7 @@ eleventyComputed:
 {% block head %}
 
     <link rel="stylesheet" href="/assets/css/{{ page.fileSlug }}.css">
+    <script defer src="/assets/js/free-training.js"></script>
 
 {% endblock %}
 
@@ -171,13 +172,19 @@ eleventyComputed:
                         <option>Facebook</option>
                         <option>Instagram</option>
                         <option>TikTok</option>
-                        <option>Facebook ad</option>
+                        <option>Google Search</option>
                         <option>A friend or fellow foster parent</option>
-                        <option>My foster care agency</option>
-                        <option>Google search</option>
-                        <option>Podcast or YouTube</option>
-                        <option>Other</option>
+                        <!-- data-specify-label / data-specify-placeholder: picking one of these shows the #referral-detail field below with that text (see free-training.js) -->
+                        <option data-specify-label="Which agency?" data-specify-placeholder="Agency name">My foster care agency</option>
+                        <option data-specify-label="Which organization?" data-specify-placeholder="Organization name">Foster care support organization</option>
+                        <option data-specify-label="How did you hear about it?" data-specify-placeholder="Tell us where you heard about the workshop">Other</option>
                     </select>
+                </label>
+
+                <!-- Stays in the HTML (hidden) so Netlify detects the field at deploy time -->
+                <label class="cs-label" for="referral-detail" id="referral-detail-wrap" hidden>
+                    <span><span id="referral-detail-label">Please specify</span> <span class="cs-optional">(optional)</span></span>
+                    <input class="cs-input" type="text" id="referral-detail" name="referral-detail" placeholder="">
                 </label>
 
                 <p class="cs-privacy-note">

@@ -42,7 +42,7 @@ module.exports = {
     ],
     socials: {
         facebook: "https://www.facebook.com/profile.php?id=61591234964206",
-        circle: "https://redeemed-arrow-behavior-consulting.circle.so/",
+        circle: "https://community.redeemedarrow.com",
     },
     //! Make sure you include the file protocol (e.g. https://) and that NO TRAILING SLASH is included
     domain: "https://www.redeemedarrow.com",
