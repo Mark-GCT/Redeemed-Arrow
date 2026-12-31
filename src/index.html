@@ -41,34 +41,6 @@ faqs:
         <link rel="stylesheet" href="/assets/css/local.css"/>
     {% endif %}
 
-    <script>
-    (function (w, d, s, o, f, js, fjs) {
-    w['circleWidget'] = o;
-    w[o] = w[o] || function () {
-        (w[o].q = w[o].q || []).push(arguments);
-    };
-    js = d.createElement(s);
-    fjs = d.getElementsByTagName(s)[0];
-    js.id = o;
-    js.src = f;
-    js.async = 1;
-    fjs.parentNode.insertBefore(js, fjs);
-    }(window, document, 'script', 'mw', 'https://redeemed-arrow-behavior-consulting.circle.so/external/widget.js'));
-
-    mw('init', {
-    community_public_uid: 'c5fe9c1f',
-    brand_color_dark: '#5C2D91',
-    brand_color_light: '#5C2D91',
-    default_appearance: 'dark',
-    });
-
-    // Optional: pass in a default space slug and/or post slug
-    // mw('setDefaults', {
-    //   space_slug: '',
-    //   post_slug: '',
-    // });
-    </script>
-
     <!-- Structured data: the business itself is described sitewide (components/site-schema.html); the homepage adds its FAQ -->
     {% include "components/faq-schema.html" %}
 {% endblock %}
@@ -357,7 +329,6 @@ faqs:
                         <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                 </ul>
-                <a href="https://redeemed-arrow-behavior-consulting.circle.so/checkout/supported" class="cs-button-solid cs-price-button">SIGN UP</a>
             </li>
             <li class="cs-item cs-popular">
                 <div class="cs-top">
@@ -386,7 +357,6 @@ faqs:
                         <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                 </ul>
-                <a href="https://redeemed-arrow-behavior-consulting.circle.so/checkout/equipped" class="cs-button-solid cs-price-button" target="_blank">SIGN UP</a>
             </li>
             <li class="cs-item">
                 <div class="cs-top">
@@ -415,13 +385,34 @@ faqs:
                         <img class="cs-icon" aria-hidden="true" loading="lazy" decoding="async" src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons%2Forange-check.svg" alt="" width="18" height="18">
                     </li>
                 </ul>
-                <a href="https://redeemed-arrow-behavior-consulting.circle.so/checkout/renewed" class="cs-button-solid cs-price-button" target="_blank">SIGN UP</a>
             </li>
         </ul>
     </div>
 </section>
 
-                                
+ <!-- ============================================ -->
+    <!--            Join Community Banner             -->
+    <!-- ============================================ -->
+
+    <section id="membership-join">
+        <div class="cs-container">
+            <div class="cs-banner">
+                <div class="cs-content">
+                    <span class="cs-topper">THE REDEEMED ARROW COMMUNITY</span>
+                    <h2 class="cs-title">JOIN THE COMMUNITY NOW</h2>
+                    <p class="cs-text">Your first week is <strong class="cs-highlight">FREE!</strong></p>
+                    <ul class="cs-perks">
+                        <li class="cs-perk">Cancel anytime</li>
+                        <li class="cs-perk">Full access to your chosen tier*</li>
+                        <br><br>
+                        <p class="cs-value-note" style="color: #B7B7B7;">* Vault access is limited to 5 free videos during the free trial.</p>
+                    </ul>
+                </div>
+                <a href="{{ client.socials.circle }}" class="cs-button-solid" target="_blank" rel="noopener" aria-label="join the Redeemed Arrow community, your first week is free (opens in a new tab)">START YOUR FREE WEEK</a>
+            </div>
+        </div>
+    </section>
+
                                 
                                 
 <!-- ============================================ -->

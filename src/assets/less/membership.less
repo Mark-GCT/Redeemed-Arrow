@@ -451,6 +451,200 @@
 
 
 /*-- -------------------------- -->
+<---    Join Community Banner   -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #membership-join {
+        /* no top padding: sits right under the pricing section's own padding */
+        padding: 0 1rem clamp(3.75rem, 7.82vw, 6.25rem);
+        background-color: #fff;
+
+        .cs-container {
+            width: 100%;
+            max-width: (1100/16rem);
+            margin: auto;
+        }
+
+        .cs-banner {
+            width: 100%;
+            /* 40px - 60px top/bottom, 24px - 64px sides */
+            padding: clamp(2.5rem, 6vw, 3.75rem) clamp(1.5rem, 5vw, 4rem);
+            background: linear-gradient(135deg, var(--secondary) 0%, #3E1D63 55%, #134F5A 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: (24/16rem);
+            box-shadow: 0 (20/16rem) (48/16rem) rgba(92, 47, 140, 0.28);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: (28/16rem);
+            position: relative;
+            overflow: hidden;
+            /* keeps the glow pseudo-elements behind the content */
+            isolation: isolate;
+
+            /* soft glow accents */
+            &:before,
+            &:after {
+                content: "";
+                border-radius: 50%;
+                position: absolute;
+                z-index: -1;
+                pointer-events: none;
+            }
+
+            &:before {
+                width: (380/16rem);
+                height: (380/16rem);
+                top: (-170/16rem);
+                right: (-120/16rem);
+                background: radial-gradient(circle, rgba(26, 122, 138, 0.6) 0%, rgba(26, 122, 138, 0) 70%);
+            }
+
+            &:after {
+                width: (300/16rem);
+                height: (300/16rem);
+                bottom: (-150/16rem);
+                left: (-90/16rem);
+                background: radial-gradient(circle, rgba(216, 191, 240, 0.35) 0%, rgba(216, 191, 240, 0) 70%);
+            }
+        }
+
+        .cs-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cs-topper {
+            color: #D8BFF0;
+        }
+
+        .cs-title {
+            /* 32px - 56px */
+            font-size: clamp(2rem, 5.5vw, 3.5rem);
+            line-height: 1.1em;
+            letter-spacing: 0.02em;
+            max-width: none;
+            margin: 0 0 (14/16rem) 0;
+            color: #fff;
+        }
+
+        .cs-text {
+            /* 20px - 28px */
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            font-weight: 700;
+            line-height: 1.4em;
+            max-width: none;
+            margin: 0 0 (20/16rem) 0;
+            color: #fff;
+        }
+
+        .cs-highlight {
+            display: inline-block;
+            padding: (2/16rem) (14/16rem);
+            background-color: var(--primary);
+            border-radius: (8/16rem);
+            color: #fff;
+            transform: rotate(-2deg);
+            box-shadow: 0 (6/16rem) (16/16rem) rgba(0, 0, 0, 0.25);
+        }
+
+        .cs-perks {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: (10/16rem) (24/16rem);
+        }
+
+        .cs-perk {
+            font-size: (15/16rem);
+            font-weight: 500;
+            list-style: none;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.85);
+            display: flex;
+            align-items: center;
+            gap: (8/16rem);
+
+            &:before {
+                content: "\2713";
+                font-size: (12/16rem);
+                font-weight: 700;
+                width: (22/16rem);
+                height: (22/16rem);
+                border-radius: 50%;
+                background-color: rgba(255, 255, 255, 0.16);
+                color: #fff;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex: none;
+            }
+        }
+
+        .cs-button-solid {
+            font-size: (16/16rem);
+            /* 50px - 60px */
+            line-height: clamp(3.125rem, 5.5vw, 3.75rem);
+            font-weight: 700;
+            width: 100%;
+            max-width: (360/16rem);
+            padding: 0 (24/16rem);
+            background-color: #fff;
+            border-radius: (8/16rem);
+            color: var(--secondary);
+            box-sizing: border-box;
+            box-shadow: 0 (10/16rem) (24/16rem) rgba(0, 0, 0, 0.25);
+            flex: none;
+
+            &:before {
+                background-color: var(--primary);
+            }
+
+            &:hover {
+                color: #fff;
+            }
+        }
+    }
+}
+
+/* Small Desktop - 1024px */
+@media only screen and (min-width: 64rem) {
+    #membership-join {
+        .cs-banner {
+            flex-direction: row;
+            justify-content: space-between;
+            text-align: left;
+            gap: (40/16rem);
+        }
+
+        .cs-content {
+            align-items: flex-start;
+        }
+
+        .cs-perks {
+            justify-content: flex-start;
+        }
+
+        .cs-button-solid {
+            width: auto;
+            max-width: none;
+            padding: 0 (36/16rem);
+            white-space: nowrap;
+        }
+    }
+}
+/* End Join Community Banner */
+
+
+/*-- -------------------------- -->
 <---       Plan Comparison      -->
 <--- -------------------------- -*/
 
